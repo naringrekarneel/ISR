@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISR Study Notes — Documentation Study Hub</title>
+  <meta name="description" content="Structured university exam study notes for Information Storage & Retrieval (Units I–VI) with worked examples, KaTeX math, diagrams, and interactive practice quizzes." />
+
+  <!-- KaTeX for crisp client-side math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Google Fonts: Inter for UI chrome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Course navigation">
+      <div class="sidebar-brand">
+        <div class="brand-title-wrap">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div class="brand-text">
+            <span class="brand-title">ISR Study Notes</span>
+            <span class="brand-sub">Information Storage &amp; Retrieval</span>
+          </div>
+        </div>
+        <button id="mobileCloseBtn" class="icon-btn mobile-only" type="button" aria-label="Close sidebar">&times;</button>
+      </div>
+
+      <!-- Progress Tracker -->
+      <section class="progress-widget" aria-label="Study progress">
+        <div class="progress-row">
+          <span class="progress-label">Study Progress</span>
+          <div class="progress-actions">
+            <span id="progressText" class="progress-count">0 / 57 done</span>
+            <button
+              id="resetProgressBtn"
+              class="progress-reset-btn"
+              type="button"
+              title="Refresh / reset checklist"
+              aria-label="Refresh or reset checklist"
+            >
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="resetConfirmBar" class="reset-confirm-bar" hidden>
+          <span id="resetConfirmMsg" class="reset-confirm-msg">Reset progress?</span>
+          <div class="reset-confirm-actions">
+            <button id="resetUnitBtn" class="reset-action-btn reset-action-unit" type="button">This Unit</button>
+            <button id="resetAllBtn" class="reset-action-btn reset-action-danger" type="button">All Topics</button>
+            <button id="resetCancelBtn" class="reset-action-btn" type="button">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Box -->
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search topics or keywords..."
+          autocomplete="off"
+          aria-label="Search topics or keywords"
+        />
+        <kbd id="searchKbd" class="kbd-badge">Ctrl+K</kbd>
+      </div>
+
+      <div id="searchStatus" class="search-status" hidden></div>
+
+      <!-- Units & Topics Accordion Tree -->
+      <nav id="unitNav" class="unit-nav" aria-label="Units and topics"></nav>
+    </aside>
+
+    <!-- Main Center Area -->
+    <div class="main-area">
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebarToggleBtn" class="icon-btn" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div id="breadcrumb" class="breadcrumb">Loading...</div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="btn-group" role="group" aria-label="Font size controls">
+            <button id="fontDecBtn" class="ctrl-btn" type="button" title="Decrease font size">A-</button>
+            <button id="fontIncBtn" class="ctrl-btn" type="button" title="Increase font size">A+</button>
+          </div>
+          <button id="themeToggleBtn" class="ctrl-btn" type="button" title="Switch theme">Dark</button>
+          <div class="nav-btns">
+            <button id="prevBtn" class="ctrl-btn" type="button" title="Previous topic (Left Arrow)">&larr; Prev</button>
+            <button id="nextBtn" class="ctrl-btn ctrl-btn-primary" type="button" title="Next topic (Right Arrow)">Next &rarr;</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Content + Mini TOC -->
+      <div class="content-split">
+        <main id="mainScroll" class="main-scroll">
+          <div id="readerContainer" class="reader-container">
+            <div class="loading-state">Loading ISR study notes...</div>
+          </div>
+        </main>
+
+        <!-- Right On-This-Topic Mini-TOC -->
+        <aside id="miniToc" class="mini-toc" aria-label="On this topic">
+          <div class="mini-toc-inner">
+            <div class="mini-toc-header">ON THIS TOPIC</div>
+            <nav id="miniTocList" class="mini-toc-list"></nav>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Diagrams/Images -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged diagram">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close diagram">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
